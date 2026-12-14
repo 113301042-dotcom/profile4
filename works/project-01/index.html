@@ -1,0 +1,819 @@
+ <html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>作業一</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="3db9987c-fc20-80b2-8e78-fd5321d97ccb" class="page sans"><header><h1 class="page-title" dir="auto">作業一</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="3db9987c-fc20-802e-b00f-e1a97a9a170a" class="" dir="auto">
+</p><figure id="95a9987c-fc20-8319-9449-011406dcbc30" class="link-to-page"><a href="https://app.notion.com/p/95a9987cfc2083199449011406dcbc30?pvs=21" data-notion-page-id="95a9987c-fc20-8319-9449-011406dcbc30" data-notion-space-id="9213ed46-b929-4925-9d56-2e96fee30ff9">作業一: 案例介紹</a></figure><h1 id="3db9987c-fc20-80c4-b072-d9c8f45515e0" class="" dir="auto">Pin de Bleu 品牌視覺與轉型研究筆記</h1><p id="3db9987c-fc20-80d9-9214-e75e261d97b9" class="" dir="auto"><em>整理自《日本好LOGO研究室》（日本のロゴ＆マーク集）討論內容</em></p><hr id="3db9987c-fc20-8081-bee2-f164953ded67" dir="auto"/><h2 id="3db9987c-fc20-8092-a0c7-cdc0adbf339c" class="" dir="auto">📌 一、 品牌背景與沿革 (History &amp; Background)</h2><ul id="3db9987c-fc20-80cb-850e-eaca2336becf" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>前身與轉型契機</strong>：<br/>原本是一間深耕在地多年的老字號社區麵包店。面對時代變遷與顧客群老化的挑戰，經營團隊（第二代接班）決定進行全面的<strong>品牌重塑（Rebranding）</strong>。</li></ul><ul id="3db9987c-fc20-8068-937c-e72d53c33ccb" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計團隊</strong>：由日本設計公司 <strong>NEKI inc.</strong> 操刀視覺識別（VI）與空間轉型。</li></ul><ul id="3db9987c-fc20-80c6-a2b8-caea057a8b42" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>品牌核心精神</strong>：<br/>以比利時童話《青鳥》（<em>L&#x27;Oiseau bleu</em>）為靈感，致力於透過每日新鮮出爐的麵包，為顧客帶來生活中的日常微確幸。</li></ul><hr id="3db9987c-fc20-80d4-be4f-fb0bcf7e001d" dir="auto"/><h2 id="3db9987c-fc20-8021-8364-f0ef100ac228" class="" dir="auto">💡 二、 店名由來與雙關巧思 (Naming)</h2><p id="3db9987c-fc20-8004-9a6a-ea4f5e496010" class="" dir="auto">店名 <strong>Pin de Bleu</strong> 巧妙融合了法文與品牌意象：</p><ol type="1" id="3db9987c-fc20-80d8-a564-c72e80f8c209" class="numbered-list" start="1" dir="auto"><li><strong>法文 Boulangerie 質感</strong>：法文命名賦予品牌正統、精緻與法式優雅的第一印象。</li></ol><ol type="1" id="3db9987c-fc20-80f7-9528-c44c83d5109f" class="numbered-list" start="2" dir="auto"><li><strong>語音雙關（Pun）</strong>：法文的 <strong>Pain</strong>（麵包，音同 Pin）與 <strong>Bleu</strong>（藍色）結合，組成「藍色麵包」的意象。</li></ol><ol type="1" id="3db9987c-fc20-80bd-8bde-f01b62ac4390" class="numbered-list" start="3" dir="auto"><li><strong>青鳥連結</strong>：直譯的「Bleu（藍）」直接扣合象徵幸福的「青鳥（L&#x27;Oiseau bleu）」。</li></ol><hr id="3db9987c-fc20-8014-8c96-ea5f6a4833e3" dir="auto"/><h2 id="3db9987c-fc20-809f-81a9-d5ac5a2774c8" class="" dir="auto">🎨 三、 LOGO 設計與圖案巧思 (Visual Identity)</h2><h3 id="3db9987c-fc20-80ca-9ba8-ef76ecb4e9ea" class="" dir="auto">1. LOGO 四大視覺核心</h3><ul id="3db9987c-fc20-80f6-9487-ed4c8c1eba2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>青鳥與首字母「B」</strong>：優雅的青鳥線條同時勾勒出品牌首字母「B」。</li></ul><ul id="3db9987c-fc20-8090-a546-d98193fecc30" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主廚帽</strong>：青鳥頭頂戴著可愛的麵包師傅帽，點出專業烘焙屬性。</li></ul><ul id="3db9987c-fc20-8070-afb0-fb36ecb52306" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>麵包外框</strong>：外圍橢圓輪廓象徵膨飽滿的法式麵包或軟法造型。</li></ul><ul id="3db9987c-fc20-80c4-8317-f1ec989e72d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>沉穩深藍（Bleu）</strong>：打破傳統麵包店偏好的暖色系（黃、棕），呈現簡約、現代且乾淨的高質感風格。</li></ul><h3 id="3db9987c-fc20-8038-a852-dac8951f4bbb" class="" dir="auto">2. 包裝上的彩蛋：睡著的小鳥</h3><p id="3db9987c-fc20-80f7-9517-c11c6fa95aef" class="" dir="auto">在滿版連續圖案（Seamless Pattern）中，設計師特別加入了一隻收起翅膀、睡覺的小鳥：</p><ul id="3db9987c-fc20-807d-86e5-fa31ff10ee24" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>情緒象徵</strong>：傳遞「深夜與清晨發酵醞釀」的靜謐氛圍，象徵麵包師傅在全世界沉睡時默默為美味努力。</li></ul><ul id="3db9987c-fc20-8011-b506-feac20b0514e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>視覺驚喜</strong>：為包裝增添顧客拆封時的尋寶樂趣與情感連結。</li></ul><h3 id="3db9987c-fc20-80d4-a712-d20a42bde5bc" class="" dir="auto">3. 連續圖案的流暢度秘訣</h3><ul id="3db9987c-fc20-80fb-8dc1-ffea56893989" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>流線幾何（Organic Geometry）</strong>：無銳角的柔和弧線，重複排列時不會造成視覺壓迫。</li></ul><ul id="3db9987c-fc20-80e1-87ba-d6fe85eb5cb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>呼吸留白（Negative Space）</strong>：圖騰內外的留白比例勻稱，保持視覺的和諧感。</li></ul><ul id="3db9987c-fc20-807b-8da2-f2085897f2be" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>錯位排列（Offset Grid）</strong>：利用青鳥飛翔的動態方向進行錯位排列，睡著的小鳥則作為節奏中的「視覺停留點」。</li></ul><hr id="3db9987c-fc20-8014-950d-dd20f8258629" dir="auto"/><h2 id="3db9987c-fc20-8037-83e7-faef8bee135f" class="" dir="auto">🌐 四、 官方網站與色彩心理學 (Website &amp; Color Strategy)</h2><p id="3db9987c-fc20-8028-9d2d-f48c1831457c" class="" dir="auto">官網採用 <strong>「粉膚色/暖米色（Nude/Warm Beige）底色 + 深藍色點綴」</strong> 的配色模式：</p><ul id="3db9987c-fc20-8028-9b39-f363499d6235" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>粉膚色的溫暖感</strong>：代表麵粉發酵、剛出爐麵包內餡的微溫色彩，給人溫柔、治癒與無壓力的安撫感。</li></ul><ul id="3db9987c-fc20-802a-846d-c995c8ccb3da" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>深藍色的專業感</strong>：在柔和暖色中形成高對比，突顯品牌職人的嚴謹與精緻度。</li></ul><ul id="3db9987c-fc20-800d-8417-e18c1cb8267d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>動態體驗</strong>：營造出「青鳥在溫暖晨光中飛舞」的視覺氛圍，將幸福感延伸至數位體驗。</li></ul><hr id="3db9987c-fc20-8036-8178-d920e9129434" dir="auto"/><h2 id="3db9987c-fc20-800a-924d-e7a9f7a95df1" class="" dir="auto">🤝 五、 傳統與創新的平衡 (Retaining Old Customers)</h2><p id="3db9987c-fc20-80a6-800a-e3d8b8ae9f5a" class="" dir="auto">Pin de Bleu 成功做到**「改了皮囊，卻守住靈魂」**：</p><ol type="1" id="3db9987c-fc20-801a-a920-d74f3a1e431d" class="numbered-list" start="1" dir="auto"><li><strong>守住味覺記憶</strong>：保留經典日式紅豆麵包、克林姆麵包與吐司，僅升級原料與品質，不推翻老味道。</li></ol><ol type="1" id="3db9987c-fc20-8027-93cc-da920fca7048" class="numbered-list" start="2" dir="auto"><li><strong>親切的服務溫度</strong>：維持傳統社區麵包店的熱情招呼與親民定價，降低老顧客的距離感。</li></ol><ol type="1" id="3db9987c-fc20-808f-80a5-ec65bda888f0" class="numbered-list" start="3" dir="auto"><li><strong>符號的意象翻譯</strong>：將老店原本「鄰里間的照顧與陪伴」，轉化為現代化的「幸福青鳥」視覺符號。</li></ol><hr id="3db9987c-fc20-8022-b5b0-e946b4aee392" dir="auto"/><h2 id="3db9987c-fc20-80b2-a3ac-c1585730de2f" class="" dir="auto">🏷️ 六、 品牌關鍵字 (Hashtags)</h2><p id="3db9987c-fc20-8002-b7d5-db7cf24b45f5" class="" dir="auto"><code>#幸福</code> <code>#溫度</code> <code>#陪伴</code> <code>#日常的微確幸</code> <code>#青鳥麵包店</code> <code>#有溫度的老店重塑</code></p><p id="3db9987c-fc20-80b3-830f-d8617afd0d1b" class="" dir="auto">
+</p><p id="3db9987c-fc20-80d0-8dd3-e38ad2062403" class="" dir="auto">生成圖卡:</p><figure id="3db9987c-fc20-8076-81da-daf65ac38256" class="image" data-notion-image="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6.png" dir="ltr"><a href="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6.png"><img style="width:5333px" src="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6.png"/></a></figure><figure id="3db9987c-fc20-80e8-824d-d5509bea03da" class="image" data-notion-image="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-2.png" dir="ltr"><a href="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-2.png"><img style="width:5333px" src="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-2.png"/></a></figure><figure id="3db9987c-fc20-8031-9678-faeef5535890" class="image" data-notion-image="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-3.png" dir="ltr"><a href="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-3.png"><img style="width:5333px" src="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-3.png"/></a></figure><figure id="3db9987c-fc20-8005-bfe1-d29251f778cb" class="image" data-notion-image="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-4.png" dir="ltr"><a href="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-4.png"><img style="width:5333px" src="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-4.png"/></a></figure><figure id="3db9987c-fc20-80a1-b30c-e546ef215c4f" class="image" data-notion-image="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-5.png" dir="ltr"><a href="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-5.png"><img style="width:5333px" src="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-5.png"/></a></figure><figure id="3db9987c-fc20-8008-a5c1-d8648b6b2d28" class="image" data-notion-image="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-6.png" dir="ltr"><a href="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-6.png"><img style="width:5333px" src="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-6.png"/></a></figure><figure id="3db9987c-fc20-8007-9586-e18ffdd6ee69" class="image" data-notion-image="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-7.png" dir="ltr"><a href="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-7.png"><img style="width:5333px" src="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-7.png"/></a></figure><figure id="3db9987c-fc20-80df-93ec-d045726e3ce0" class="image" data-notion-image="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-8.png" dir="ltr"><a href="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-8.png"><img style="width:5333px" src="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-8.png"/></a></figure><figure id="3db9987c-fc20-80d2-96d9-f74d7334c578" class="image" data-notion-image="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-9.png" dir="ltr"><a href="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-9.png"><img style="width:5333px" src="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-9.png"/></a></figure><figure id="3db9987c-fc20-80a9-b6d0-fe64b8c7c35b" class="image" data-notion-image="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-10.png" dir="ltr"><a href="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-10.png"><img style="width:5333px" src="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-10.png"/></a></figure><figure id="3db9987c-fc20-806a-8ed6-f1890cc6ee10" class="image" data-notion-image="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-11.png" dir="ltr"><a href="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-11.png"><img style="width:5333px" src="Pin_de_Bleu_%E5%93%81%E7%89%8C%E8%A6%96%E8%A6%BA%E8%88%87%E9%87%8D%E5%A1%91%E7%A0%94%E7%A9%B6-11.png"/></a></figure><p id="3db9987c-fc20-80b2-8ccb-d2617a6807f1" class="" dir="auto">
+</p><p id="3db9987c-fc20-80b2-a6cd-f67311ca1c3f" class="" dir="auto">討論連結: <a href="https://gemini.google.com/app/5318e6b22c0fc83a?hl=zh-TW">https://gemini.google.com/app/5318e6b22c0fc83a?hl=zh-TW</a></p><p id="3db9987c-fc20-8020-bcf6-e104b3dd5029" class="" dir="auto">
+</p><p id="3db9987c-fc20-804d-957c-d01b7ba6e753" class="" dir="auto">心得:</p><p id="3db9987c-fc20-8052-b796-c41a03f3d004" class="" dir="auto">尋找案例時，Pin de Bleu 的簡約設計⾺上就吸引了我，讓⼈想停下來好好認識這個品牌。結合法⽂的品牌名稱別具巧思，經過 AI 的解釋，我發現 logo 所傳達的視覺意象的影響遠⽐想像中的深遠，例如第⼀眼感受到的沉穩感是透過深藍⾊和圓弧線條共同營造，或是連續圖案中出現的睡著⼩⿃增添俏⽪。每⼀筆線條和每⼀抹⾊彩都承載著品牌理念與意象。本次作業中，我發現 AI 常常需要更多資訊使回答更深入，但我不太知道如何尋找更多資料，也不確定如何提問來得到更有深度的回應，希望在後續的課程中可以培養這樣的能力。</p><p id="3db9987c-fc20-8099-80ba-f9ac4ad8d9af" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
